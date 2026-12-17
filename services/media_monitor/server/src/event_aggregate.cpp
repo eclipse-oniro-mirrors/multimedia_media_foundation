@@ -82,6 +82,8 @@ void EventAggregate::WriteEvent(std::shared_ptr<EventBean> &bean)
         case TONE_PLAYBACK_FAILED:
         case LOOPBACK_EXCEPTION:
         case AUDIO_STREAM_EXHAUSTED_STATS:
+        case EFFECT_NOISE_REDUCTION:
+        case EFFECT_COLLABORATIVE_RECORDING:
             mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
             break;
         case UNIFIED_FAULT_CODE:

@@ -112,8 +112,12 @@ enum EventId {
 
     UNIFIED_FAULT_CODE = 57,
 
+    // for audio effect
+    EFFECT_NOISE_REDUCTION = 58,
+    EFFECT_COLLABORATIVE_RECORDING = 59,
+
     // for karaoke feature utilization
-    KARAOKE_FEATURE_UTILIZATION = 58,
+    KARAOKE_FEATURE_UTILIZATION = 60,
 };
 
 enum VolumeStatisticsSceneType : uint8_t {

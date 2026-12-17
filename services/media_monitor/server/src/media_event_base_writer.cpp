@@ -168,6 +168,67 @@ void MediaEventBaseWriter::WriteNoiseSuppression(std::shared_ptr<EventBean> &bea
 #endif
 }
 
+void MediaEventBaseWriter::WriteNoiseReductionEffect(std::shared_ptr<EventBean> &bean)
+{
+    MEDIA_LOG_D("Write noise reduction effect");
+    if (bean == nullptr) {
+        MEDIA_LOG_E("eventBean is nullptr");
+        return;
+    }
+#ifdef MONITOR_ENABLE_HISYSEVENT
+    constexpr uint64_t CLICK_TIMES_ONE = 1;
+
+    int32_t deviceType = bean->GetIntValue("DEVICETYPE");
+    int32_t mode = bean->GetIntValue("MODE");
+    int32_t sourceType = bean->GetIntValue("SOURCETYPE");
+    std::string appName = bean->GetStringValue("APP_NAME");
+    uint64_t duration = bean->GetUint64Value("DURATION");
+
+    MEDIA_LOG_D("DeviceType=%{public}d, Mode=%{public}d, Duration=" PUBLIC_LOG_U64,
+        deviceType, mode, duration);
+
+    auto ret = HiSysEventWrite(HiviewDFX::HiSysEvent::Domain::AUDIO, "EFFECT_NOISE_REDUCTION",
+        HiviewDFX::HiSysEvent::EventType::STATISTIC,
+        "NOISE_REDUCTION_CLICK_TIMES", CLICK_TIMES_ONE,
+        "APP_NAME", appName,
+        "DEVICETYPE", static_cast<uint8_t>(deviceType),
+        "MODE", static_cast<uint8_t>(mode),
+        "SOURCETYPE", static_cast<uint8_t>(sourceType),
+        "DURATION", duration);
+    if (ret) {
+        MEDIA_LOG_E("write event fail: EFFECT_NOISE_REDUCTION, ret=%{public}d", ret);
+    }
+#endif
+}
+
+void MediaEventBaseWriter::WriteCollaborativeRecordingEffect(std::shared_ptr<EventBean> &bean)
+{
+    MEDIA_LOG_D("Write collaborative recording effect");
+    if (bean == nullptr) {
+        MEDIA_LOG_E("eventBean is nullptr");
+        return;
+    }
+#ifdef MONITOR_ENABLE_HISYSEVENT
+    constexpr uint64_t CLICK_TIMES_ONE = 1;
+
+    int32_t deviceType = bean->GetIntValue("DEVICETYPE");
+    std::string appName = bean->GetStringValue("APP_NAME");
+    uint64_t duration = bean->GetUint64Value("DURATION");
+
+    MEDIA_LOG_D("DeviceType=%{public}d, Duration=" PUBLIC_LOG_U64, deviceType, duration);
+
+    auto ret = HiSysEventWrite(HiviewDFX::HiSysEvent::Domain::AUDIO, "EFFECT_COLLABORATIVE_RECORDING",
+        HiviewDFX::HiSysEvent::EventType::STATISTIC,
+        "COLLABORATIVE_REC_CLICK_TIMES", CLICK_TIMES_ONE,
+        "APP_NAME", appName,
+        "DEVICETYPE", static_cast<uint8_t>(deviceType),
+        "DURATION", duration);
+    if (ret) {
+        MEDIA_LOG_E("write event fail: EFFECT_COLLABORATIVE_RECORDING, ret=%{public}d", ret);
+    }
+#endif
+}
+
 void MediaEventBaseWriter::WriteLoadConfigError(std::shared_ptr<EventBean> &bean)
 {
     MEDIA_LOG_D("Write load config error");

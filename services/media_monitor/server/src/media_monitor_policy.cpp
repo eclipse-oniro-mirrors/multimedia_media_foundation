@@ -172,6 +172,12 @@ void MediaMonitorPolicy::WriteBehaviorEvent(EventId eventId, std::shared_ptr<Eve
         case AI_VOICE_NOISE_SUPPRESSION:
             mediaEventBaseWriter_.WriteNoiseSuppression(bean);
             break;
+        case EFFECT_NOISE_REDUCTION:
+            mediaEventBaseWriter_.WriteNoiseReductionEffect(bean);
+            break;
+        case EFFECT_COLLABORATIVE_RECORDING:
+            mediaEventBaseWriter_.WriteCollaborativeRecordingEffect(bean);
+            break;
         case PROCESS_IN_MAINTHREAD:
             SetBundleNameToEvent("UID", bean, "BUNDLENAME");
             mediaEventBaseWriter_.WriteAudioMainThreadEvent(bean);
