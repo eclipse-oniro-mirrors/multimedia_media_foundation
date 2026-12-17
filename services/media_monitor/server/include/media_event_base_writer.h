@@ -114,6 +114,8 @@ public:
     void WriteStreamStandby(std::shared_ptr<EventBean> &bean);
     void WriteSmartPAStatus(std::shared_ptr<EventBean> &bean);
     void WriteNoiseSuppression(std::shared_ptr<EventBean> &bean);
+    void WriteNoiseReductionEffect(std::shared_ptr<EventBean> &bean);
+    void WriteCollaborativeRecordingEffect(std::shared_ptr<EventBean> &bean);
     void WriteDeviceChange(std::shared_ptr<EventBean> &bean);
     void WriteSetForceDevice(std::shared_ptr<EventBean> &bean);
     void WriteDeviceStatistic(std::shared_ptr<EventBean> &bean);

@@ -47,7 +47,6 @@ void MediaMonitorManagerUnitTest::SetUp(void)
 }
 void MediaMonitorManagerUnitTest::TearDown(void) {}
 
-
 HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_001, TestSize.Level0)
 {
     int32_t isHasMic = 1;
@@ -414,6 +413,120 @@ HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_GetAudioAppBackTaskMsg_001, 
     AudioMemo::GetAudioMemo().GetAudioAppBackTaskMsg(appBackTaskMap);
     it = appBackTaskMap.find(2);
     EXPECT_EQ(it, appBackTaskMap.end());
+}
+
+HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_NoiseReduction_001, TestSize.Level0)
+{
+    ModuleId moduleId = AUDIO;
+    EventId eventId = EFFECT_NOISE_REDUCTION;
+    EventType eventType = BEHAVIOR_EVENT;
+
+    int32_t deviceType = 1;
+    int32_t mode = 2;
+    int32_t sourceType = 3;
+    std::string appName = "com.test.noisereduction";
+    uint64_t duration = 1000;
+
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(moduleId, eventId, eventType);
+    bean->Add("DEVICETYPE", deviceType);
+    bean->Add("MODE", mode);
+    bean->Add("SOURCETYPE", sourceType);
+    bean->Add("APP_NAME", appName);
+    bean->Add("DURATION", duration);
+    MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+
+    EXPECT_EQ(bean->GetModuleId(), moduleId);
+    EXPECT_EQ(bean->GetEventId(), eventId);
+    EXPECT_EQ(bean->GetEventType(), eventType);
+    EXPECT_EQ(bean->GetIntValue("DEVICETYPE"), deviceType);
+    EXPECT_EQ(bean->GetIntValue("MODE"), mode);
+    EXPECT_EQ(bean->GetIntValue("SOURCETYPE"), sourceType);
+    EXPECT_EQ(bean->GetStringValue("APP_NAME"), appName);
+    EXPECT_EQ(bean->GetUint64Value("DURATION"), duration);
+}
+
+HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_NoiseReduction_002, TestSize.Level0)
+{
+    ModuleId moduleId = AUDIO;
+    EventId eventId = EFFECT_NOISE_REDUCTION;
+    EventType eventType = BEHAVIOR_EVENT;
+
+    int32_t deviceType = 0;
+    int32_t mode = 0;
+    int32_t sourceType = 0;
+    std::string appName = "";
+    uint64_t duration = 0;
+
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(moduleId, eventId, eventType);
+    bean->Add("DEVICETYPE", deviceType);
+    bean->Add("MODE", mode);
+    bean->Add("SOURCETYPE", sourceType);
+    bean->Add("APP_NAME", appName);
+    bean->Add("DURATION", duration);
+    MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+
+    EXPECT_EQ(bean->GetModuleId(), moduleId);
+    EXPECT_EQ(bean->GetEventId(), eventId);
+    EXPECT_EQ(bean->GetEventType(), eventType);
+}
+
+HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_CollaborativeRecording_001, TestSize.Level0)
+{
+    ModuleId moduleId = AUDIO;
+    EventId eventId = EFFECT_COLLABORATIVE_RECORDING;
+    EventType eventType = BEHAVIOR_EVENT;
+
+    int32_t deviceType = 2;
+    std::string appName = "com.test.collaborativerecording";
+    uint64_t duration = 5000;
+
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(moduleId, eventId, eventType);
+    bean->Add("DEVICETYPE", deviceType);
+    bean->Add("APP_NAME", appName);
+    bean->Add("DURATION", duration);
+    MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+
+    EXPECT_EQ(bean->GetModuleId(), moduleId);
+    EXPECT_EQ(bean->GetEventId(), eventId);
+    EXPECT_EQ(bean->GetEventType(), eventType);
+    EXPECT_EQ(bean->GetIntValue("DEVICETYPE"), deviceType);
+    EXPECT_EQ(bean->GetStringValue("APP_NAME"), appName);
+    EXPECT_EQ(bean->GetUint64Value("DURATION"), duration);
+}
+
+HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_CollaborativeRecording_002, TestSize.Level0)
+{
+    ModuleId moduleId = AUDIO;
+    EventId eventId = EFFECT_COLLABORATIVE_RECORDING;
+    EventType eventType = BEHAVIOR_EVENT;
+
+    int32_t deviceType = 0;
+    std::string appName = "";
+    uint64_t duration = 0;
+
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(moduleId, eventId, eventType);
+    bean->Add("DEVICETYPE", deviceType);
+    bean->Add("APP_NAME", appName);
+    bean->Add("DURATION", duration);
+    MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+
+    EXPECT_EQ(bean->GetModuleId(), moduleId);
+    EXPECT_EQ(bean->GetEventId(), eventId);
+    EXPECT_EQ(bean->GetEventType(), eventType);
+}
+
+HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_NoiseReduction_Nullptr_001, TestSize.Level0)
+{
+    std::shared_ptr<EventBean> bean = nullptr;
+    MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+    EXPECT_EQ(bean, nullptr);
+}
+
+HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_CollaborativeRecording_Nullptr_001, TestSize.Level0)
+{
+    std::shared_ptr<EventBean> bean = nullptr;
+    MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+    EXPECT_EQ(bean, nullptr);
 }
 
 HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_GetMediaParameters_001, TestSize.Level0)
