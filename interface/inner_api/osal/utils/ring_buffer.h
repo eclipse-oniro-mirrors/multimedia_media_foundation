@@ -134,12 +134,13 @@ public:
 
     size_t GetSize()
     {
-        return (tail_ - head_);
+        return tail_ >= head_ ? (tail_ - head_) : 0;
     }
 
     size_t GetFreeSize()
     {
-        return bufferSize_ - GetSize();
+        size_t usedSize = GetSize();
+        return usedSize <= bufferSize_ ? (bufferSize_ - usedSize) : 0;
     }
 
     inline size_t GetHead()
@@ -174,8 +175,13 @@ public:
     {
         {
             AutoLock lck(writeMutex_);
-            MEDIA_LOG_I("SetTail: current tail " PUBLIC_LOG_ZU ", to tail " PUBLIC_LOG_ZU, tail_, newTail);
-            if (newTail >= 0 && newTail >= head_) {
+            MEDIA_LOG_I("SetTail: current tail " PUBLIC_LOG_ZU ", to tail " PUBLIC_LOG_ZU ", head " PUBLIC_LOG_ZU,
+                tail_, newTail, head_);
+            if (newTail >= head_ && newTail <= tail_) {
+                tail_ = newTail;
+            } else {
+                MEDIA_LOG_W("SetTail rejected newTail " PUBLIC_LOG_ZU ", head " PUBLIC_LOG_ZU
+                    ", current tail " PUBLIC_LOG_ZU, newTail, head_, tail_);
                 tail_ = newTail;
             }
         }
