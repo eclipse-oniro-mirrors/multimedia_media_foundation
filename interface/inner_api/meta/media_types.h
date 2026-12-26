@@ -142,7 +142,7 @@ enum class AVBufferFlag : uint32_t {
      * is referenced only by discardable frames on the branch reference path are discarded by decoder, the
      * frame can be further discarded.
      */
-    DISPOSABLE_EXT = 1 << 6,
+    DISPOSABLE_EXT = 1u << 31,
 };
 
 /**
