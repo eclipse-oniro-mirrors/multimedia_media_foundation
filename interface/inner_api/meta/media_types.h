@@ -141,8 +141,11 @@ enum class AVBufferFlag : uint32_t {
      * Indicates that the frame is an extended discardable frame. It is not on the main reference path and
      * is referenced only by discardable frames on the branch reference path are discarded by decoder, the
      * frame can be further discarded.
+     * Internal flag aligned with AVCODEC_BUFFER_FLAG_DISPOSABLE_EXT in av_codec: it occupies the highest
+     * bit of the uint32_t flag field and is not exposed in the public C API, keeping the low bits free for
+     * public ABI growth.
      */
-    DISPOSABLE_EXT = 1 << 6,
+    DISPOSABLE_EXT = 1u << 31,
 };
 
 /**
