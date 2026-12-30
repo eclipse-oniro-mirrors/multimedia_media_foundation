@@ -228,6 +228,7 @@ enum MediaServiceErrCode : ErrCode {
     MSERR_TIME_RANGE_INVALID_ERROR_401,                 // Transcoder time range is invalid, startTime >= endTime or time slice < 100ms.
     MSERR_HDR_VIVID_CODEC_MISMATCH_ERROR_401,           // HDR Vivid output requires HEVC codec, but got non-HEVC codec.
     MSERR_HDR_VIVID_WATERMARK_ERROR_5400106,            // Watermark is not supported for HDR Vivid output.
+    MSERR_EMULATOR_UNSUPPORT,                           // Emulator only supports H.264 SDR video.
 };
 
 // media api error code
